@@ -7,7 +7,7 @@ Windows용 클래식 Outlook의 새 메일 창에서 선택한 문장을 다듬�
 Windows PowerShell 5.1, .NET Framework 4.8, 클래식 Outlook이 필요합니다. 사내 정책에서 사용자별 COM 추가 기능 설치를 허용하는 PC에서 사용하세요. Outlook을 완전히 종료한 뒤 저장소 폴더에서 실행합니다.
 
 ```powershell
-powershell.exe -NoProfile -File .\setup.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\setup.ps1
 ```
 
 현재 사용자 계정의 LocalAppData에 DLL을 빌드하고 HKCU의 COM 및 Outlook Addins에 등록합니다. 설치 시 관리자 권한이나 Visual Studio를 요구하지 않습니다. 서명 정책으로 차단되는 경우 회사의 승인 절차를 따르세요.
@@ -37,24 +37,24 @@ ollama pull qwen2.5:7b
 ```powershell
 gh repo clone OWNER/outlook-draft-assistant
 cd outlook-draft-assistant
-powershell.exe -NoProfile -File .\setup.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\setup.ps1
 ```
 
 업데이트 시 Outlook을 종료하고 저장소에서 실행합니다.
 
 ```powershell
 git pull --ff-only
-powershell.exe -NoProfile -File .\setup.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\setup.ps1
 ```
 
 제거할 때는 Outlook 종료 후 아래 명령을 실행합니다.
 
 ```powershell
-powershell.exe -NoProfile -File .\setup.ps1 -Remove
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\setup.ps1 -Remove
 ```
 
 ## 개발 검증
 
 ```powershell
-powershell.exe -NoProfile -File .\tests\check.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tests\check.ps1
 ```

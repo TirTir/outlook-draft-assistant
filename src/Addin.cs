@@ -8,11 +8,13 @@ using System.Web.Script.Serialization;
 namespace DraftAssistant {
     [ComVisible(true), Guid("B65AD801-ABAF-11D0-BB8B-00A0C90F2744"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
     public interface IExtension {
-        [DispId(1)] void OnConnection(object application, int mode, object addin, ref Array custom);
-        [DispId(2)] void OnDisconnection(int mode, ref Array custom);
-        [DispId(3)] void OnAddInsUpdate(ref Array custom);
-        [DispId(4)] void OnStartupComplete(ref Array custom);
-        [DispId(5)] void OnBeginShutdown(ref Array custom);
+        [DispId(1)] void OnConnection([MarshalAs(UnmanagedType.IDispatch)] object application, int mode,
+            [MarshalAs(UnmanagedType.IDispatch)] object addin,
+            [MarshalAs(UnmanagedType.SafeArray, SafeArraySubType=VarEnum.VT_VARIANT)] ref Array custom);
+        [DispId(2)] void OnDisconnection(int mode, [MarshalAs(UnmanagedType.SafeArray, SafeArraySubType=VarEnum.VT_VARIANT)] ref Array custom);
+        [DispId(3)] void OnAddInsUpdate([MarshalAs(UnmanagedType.SafeArray, SafeArraySubType=VarEnum.VT_VARIANT)] ref Array custom);
+        [DispId(4)] void OnStartupComplete([MarshalAs(UnmanagedType.SafeArray, SafeArraySubType=VarEnum.VT_VARIANT)] ref Array custom);
+        [DispId(5)] void OnBeginShutdown([MarshalAs(UnmanagedType.SafeArray, SafeArraySubType=VarEnum.VT_VARIANT)] ref Array custom);
     }
     [ComVisible(true), Guid("000C0396-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsDual)]
     public interface IRibbon {
@@ -106,14 +108,17 @@ namespace DraftAssistant {
                 try {
                     var json=new JavaScriptSerializer();
                     string body=json.Serialize(new { model=Environment.GetEnvironmentVariable("DRAFT_MODEL") ?? "qwen2.5:7b",
-                        prompt=Rules.Prompt(original,note.Text), stream=false });
+                        prompt=Rules.Prompt(original,note.Text), stream=false, options=new { num_ctx=16384 } });
                     using (var client=new HttpClient(new HttpClientHandler {UseProxy=false, AllowAutoRedirect=false})) {
                         client.Timeout=TimeSpan.FromSeconds(120);
                         using (var response=await client.PostAsync("http://127.0.0.1:11434/api/generate",
                             new StringContent(body,Encoding.UTF8,"application/json"))) {
                             response.EnsureSuccessStatusCode();
                             var data=json.Deserialize<ModelResult>(await response.Content.ReadAsStringAsync());
-                            if (!IsDisposed && data != null && !String.IsNullOrWhiteSpace(data.response))
+                            if (IsDisposed) return;
+                            if (data != null && data.done_reason == "length")
+                                MessageBox.Show("AI 응답이 길이 제한으로 잘려 반영하지 않았습니다. 더 짧게 나누어 선택해 주세요.", "메일 도우미");
+                            else if (data != null && !String.IsNullOrWhiteSpace(data.response))
                                 edit.Text=Rules.Normalize(data.response).Replace("\r","\r\n");
                         }
                     }
@@ -127,6 +132,6 @@ namespace DraftAssistant {
                 }
             };
         }
-        public class ModelResult { public string response {get;set;} }
+        public class ModelResult { public string response {get;set;} public string done_reason {get;set;} }
     }
 }
