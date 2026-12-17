@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>메일 도우미 노션 설정</title>
+<link rel="stylesheet" href="review.css"></head>
+<body class="options">
+<h1>노션 설정</h1>
+<form id="form">
+  <label for="token">노션 연결 토큰</label>
+  <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="ntn_...">
+  <div class="bar"><button class="primary">저장</button><button type="button" id="remove">저장된 토큰 삭제</button></div>
+</form>
+<p id="message" role="status"></p>
+<ul>
+  <li>콘텐츠 <b>읽기</b> 권한만 있는 내부 연결을 만들고, 참고할 페이지에만 추가하세요.</li>
+  <li>토큰은 이 PC의 Chrome 프로필에 암호화되지 않은 상태로 저장됩니다. 공용 PC에서는 쓰지 마세요.</li>
+  <li>노션에는 검색어와 페이지 요청만 보내고, 메일 내용은 보내지 않습니다. 가져온 글은 이 PC의 Ollama에만 전달합니다.</li>
+</ul>
+<script src="options.js"></script>
+</body></html>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "메일 도우미",
+  "version": "0.4.0",
+  "description": "그룹웨어 메일 작성창에서 내 PC의 로컬 AI(Ollama)로 문장을 다듬거나 노션을 참고해 초안을 씁니다.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr4ampGiHpHqsRhTZHpLHaLwT/R8B96fpE6YZg290ntC1bhJ6ALFrrJ9QDiCQl5xeZCgrZkLgYk4J7yJdWOnSm2A1bn2aeztF0raI5EUAtVqRrb7DJopEIaF05RINtMoFstJ1epbWDZwL9dkJPAYv/poYy6tKK+kk+L7FGKAzwUZPoJukRaOY9LIX48uYr6aanjqCTuKib+p8/WwKBk/EHWLC0GqGfvAKEBJmybFxM9dN/ukhtQ2PQoiWa+TMec/A+wHsMrgVWWjhlWjFcarjUCnB9mbq6lYaGO0rlC5TZkjoQXOohUa/C/X9Fa9ST282IUmMlH8YAXES/Ie9PoD9YwIDAQAB",
+  "permissions": [
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gw.telcoware.com/*",
+    "http://127.0.0.1:11434/*",
+    "https://api.notion.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "메일 도우미"
+  },
+  "commands": {
+    "polish": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "메일 도우미 열기"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
